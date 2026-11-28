@@ -7,7 +7,9 @@ function FinalSurprise() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#160c10] px-6 py-28 text-[#f5eee9] sm:px-10 md:px-16 md:py-36 lg:px-24 lg:py-40 xl:px-32">
+    <section 
+    id="surprise"
+    className="relative min-h-screen w-full overflow-hidden bg-[#160c10] px-6 py-28 text-[#f5eee9] sm:px-10 md:px-16 md:py-36 lg:px-24 lg:py-40 xl:px-32">
 
       {/* Background atmosphere */}
       <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-[#8e354d]/10 blur-[150px]" />

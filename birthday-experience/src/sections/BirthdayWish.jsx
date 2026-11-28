@@ -3,7 +3,9 @@ import { motion } from "framer-motion";
 
 function BirthdayWish() {
   return (
-    <section className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#100607] px-6 py-32 text-center text-[#f5eee9]">
+    <section 
+    id="birthday"
+    className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#100607] px-6 py-32 text-center text-[#f5eee9]">
       <div className="absolute inset-0">
         <img
           src="/images/roses.jpg"

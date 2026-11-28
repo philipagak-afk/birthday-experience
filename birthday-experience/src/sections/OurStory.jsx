@@ -34,7 +34,9 @@ const moments = [
 
 function OurStory() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#160c10] px-6 py-24 text-[#f5eee9] sm:px-10 md:px-16 md:py-32 lg:px-24 lg:py-40 xl:px-32">
+    <section 
+    id="story"
+    className="relative w-full overflow-hidden bg-[#160c10] px-6 py-24 text-[#f5eee9] sm:px-10 md:px-16 md:py-32 lg:px-24 lg:py-40 xl:px-32">
       <div className="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-[#8e354d]/10 blur-[150px]" />
 
       <div className="relative mx-auto w-full max-w-[1600px]">
