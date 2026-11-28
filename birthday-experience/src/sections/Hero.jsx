@@ -62,12 +62,12 @@ function Hero() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.5 }}
-            className="font-serif text-6xl leading-[0.95] tracking-tight sm:text-8xl md:text-[9rem]"
+            className="font-serif font-semibold text-6xl leading-[0.95] tracking-tight drop-shadow-lg sm:text-8xl md:text-[9rem]"
           >
             Today,
             <br />
 
-            <span className="ml-[6%] italic text-[#dc8498]">
+            <span className="ml-[6%] font-medium italic text-[#e58b9e] drop-shadow-lg">
               is all yours.
             </span>
           </motion.h1>
@@ -78,7 +78,7 @@ function Hero() {
             transition={{ duration: 1, delay: 1 }}
             className="mt-10 max-w-md md:ml-[8%]"
           >
-            <p className="text-sm leading-8 text-white/75 md:text-base">
+            <p className="text-sm font-medium leading-8 text-white/90 md:text-base">
               Some people make ordinary days feel a little more special.
               Today is a chance to celebrate one of them.
             </p>
