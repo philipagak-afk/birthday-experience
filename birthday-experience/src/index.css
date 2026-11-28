@@ -9,16 +9,45 @@
 
 html {
   scroll-behavior: smooth;
+  width: 100%;
 }
 
 body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
   background: #100d0e;
   color: #f5eee9;
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
 }
 
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+section {
+  width: 100%;
+  position: relative;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
 ::selection {
   background: #d99aaa;
   color: #100d0e;
+}
+
+@media (min-width: 1440px) {
+  body {
+    font-size: 17px;
+  }
 }
