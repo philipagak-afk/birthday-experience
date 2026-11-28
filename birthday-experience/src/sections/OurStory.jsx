@@ -34,78 +34,94 @@ const moments = [
 
 function OurStory() {
   return (
-    <section className="relative overflow-hidden bg-[#160c10] px-6 py-32 text-[#f5eee9] md:px-16">
+    <section className="relative w-full overflow-hidden bg-[#160c10] px-6 py-24 text-[#f5eee9] sm:px-10 md:px-16 md:py-32 lg:px-24 lg:py-40 xl:px-32">
+      <div className="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-[#8e354d]/10 blur-[150px]" />
 
-      <div className="mx-auto max-w-6xl">
+      <div className="relative mx-auto w-full max-w-[1600px]">
 
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-24"
+          className="mb-24 grid gap-8 lg:mb-36 lg:grid-cols-[1.3fr_0.7fr] lg:items-end"
         >
-          <p className="mb-8 text-xs font-semibold tracking-[0.4em] text-[#d99aaa] uppercase">
-            A story still unfolding
-          </p>
+          <div>
+            <p className="mb-8 text-xs font-semibold tracking-[0.4em] text-[#d99aaa] uppercase">
+              A story still unfolding
+            </p>
 
-          <h2 className="max-w-3xl font-serif text-5xl leading-[1.05] md:text-8xl">
-            It started with
-            <span className="italic text-[#d99aaa]"> a hello.</span>
-          </h2>
+            <h2 className="font-serif text-5xl leading-[1.05] sm:text-6xl md:text-8xl lg:text-[clamp(5rem,8vw,9rem)]">
+              It started with
+              <br />
+              <span className="italic text-[#d99aaa]">
+                a hello.
+              </span>
+            </h2>
+          </div>
 
-          <p className="mt-8 max-w-md text-sm leading-8 text-white/50">
+          <p className="max-w-sm text-sm leading-8 text-white/55 lg:justify-self-end lg:text-base">
             Every meaningful connection has a beginning.
-            Here's a little piece of ours.
+            Here's a little piece of ours, and hopefully just
+            the beginning of many more memories.
           </p>
         </motion.div>
 
+        {/* Timeline */}
         <div className="relative">
 
-          {/* Timeline line */}
-          <div className="absolute left-[19px] top-0 h-full w-px bg-white/10 md:left-[50%]" />
+          {/* Desktop timeline line */}
+          <div className="absolute bottom-0 left-0 top-0 hidden w-px bg-white/10 lg:block" />
 
-          <div className="space-y-20">
+          <div className="space-y-16 lg:space-y-0">
             {moments.map((moment, index) => (
               <motion.div
                 key={moment.number}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                className={`relative grid gap-8 pl-16 md:grid-cols-2 md:gap-20 md:pl-0 ${
-                  index % 2 === 0 ? "" : "md:[&>div:first-child]:order-2"
-                }`}
+                transition={{ duration: 0.8 }}
+                className="relative grid gap-8 border-b border-white/10 pb-12 last:border-0 sm:pb-16 lg:min-h-[300px] lg:grid-cols-[100px_1fr_0.8fr] lg:items-center lg:gap-16 lg:border-b lg:py-16 lg:pl-10"
               >
+                {/* Marker */}
+                <div className="absolute -left-[5px] top-0 hidden h-[11px] w-[11px] rounded-full border border-[#d99aaa] bg-[#160c10] lg:block" />
 
-                {/* Timeline marker */}
-                <div className="absolute left-[13px] top-1 h-3 w-3 rounded-full border border-[#d99aaa] bg-[#160c10] md:left-[calc(50%-6px)]" />
+                {/* Number */}
+                <span className="font-serif text-5xl text-[#d99aaa]/40 lg:text-6xl">
+                  {moment.number}
+                </span>
 
-                <div className="flex flex-col justify-center">
-                  <span className="mb-5 text-xs tracking-[0.3em] text-[#d99aaa]">
+                {/* Title */}
+                <div>
+                  <span className="mb-5 block text-[10px] font-semibold tracking-[0.35em] text-[#d99aaa] uppercase">
                     {moment.date}
                   </span>
 
-                  <h3 className="font-serif text-3xl md:text-5xl">
+                  <h3 className="max-w-xl font-serif text-3xl leading-tight sm:text-4xl md:text-5xl lg:text-6xl">
                     {moment.title}
                   </h3>
-
-                  <p className="mt-6 max-w-md text-sm leading-8 text-white/50">
-                    {moment.description}
-                  </p>
                 </div>
 
-                <div className="hidden items-center justify-center md:flex">
-                  <span className="font-serif text-[9rem] text-white/[0.04]">
-                    {moment.number}
-                  </span>
-                </div>
-
+                {/* Description */}
+                <p className="max-w-md text-sm leading-8 text-white/55 sm:text-base lg:justify-self-end">
+                  {moment.description}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
 
+        {/* Closing detail */}
+        <div className="mt-16 flex items-center justify-between border-t border-white/10 pt-8">
+          <span className="text-[10px] tracking-[0.3em] text-white/40 uppercase">
+            Still unfolding
+          </span>
+
+          <span className="font-serif text-xl italic text-[#d99aaa]">
+            To be continued...
+          </span>
+        </div>
       </div>
     </section>
   );
